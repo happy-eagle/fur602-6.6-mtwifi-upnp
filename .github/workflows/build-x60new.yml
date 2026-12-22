@@ -105,7 +105,7 @@ jobs:
           make defconfig
           ./scripts/diffconfig.sh > ../effective.config
           echo "=== 生效配置关键项 ==="
-          grep -nE '^CONFIG_(TARGET_mediatek_filogic_DEVICE|PACKAGE_kmod-mt_wifi|PACKAGE_luci-app-upnp|PACKAGE_miniupnpd-nftables|PACKAGE_luci-theme-design)=' .config
+          grep -nE '^CONFIG_(TARGET_DEVICE_mediatek_filogic_DEVICE|PACKAGE_kmod-mt_wifi|PACKAGE_luci-app-upnp|PACKAGE_miniupnpd-nftables|PACKAGE_luci-theme-design)=' .config
 
       - name: 编译前断言（内核 / 设备 / 闭源驱动 / UPnP / design 主题）
         run: |
@@ -127,7 +127,7 @@ jobs:
             echo "OK: 无 $1"
           }
           need "内核 6.6"          'KERNEL_PATCHVER:=6.6' target/linux/mediatek/Makefile
-          need "设备 X60 New"      '^CONFIG_TARGET_mediatek_filogic_DEVICE_ruijie_ew-6000gx-pro=y' .config
+          need "设备 X60 New"      '^CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_ruijie_ew-6000gx-pro=y' .config
           need "设备定义存在"      '^define Device/ruijie_ew-6000gx-pro' "$MK"
           test -f target/linux/mediatek/dts/mt7986a-ruijie-ew-6000gx-pro-107m.dts || { echo "::error::DTS 缺失"; exit 1; }
           echo "OK: X60 New DTS 已就位"
